@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>onDrag</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: "Century Gothic", Arial, sans-serif !important;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .droptarget {  
+            width: 300px;
+            height: 300px;
+            border: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+        }
+        img {
+            max-width: 150px;
+            height: auto;
+            cursor: grab;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="droptarget" id="defaultBox" ondrop="drop(event)" ondragover="allowDrop(event)"> 
+            <img src="k.jpg" draggable="true" id="dragImage" 
+                 ondragstart="dragStart(event)" ondrag="dragging(event)">
+        </div>
+        <div class="droptarget" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    </div>
+    <p id="demo"></p>   
+    <button type="button" onclick="myButton()">Reset</button>
+    <script>
+        let defaultBox;
+        window.onload = function() {
+            defaultBox = document.getElementById("defaultBox"); 
+        };
+        function dragStart(event) {
+            event.dataTransfer.setData("text/plain", event.target.id);
+        }
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+        function dragging(event) {
+            document.getElementById("demo").innerHTML = "Dragging...";
+        }
+        function drop(event) {
+            event.preventDefault();
+            const data = event.dataTransfer.getData("text/plain");
+            const draggedElement = document.getElementById(data);
+            if (event.target.classList.contains("droptarget")) {
+                event.target.appendChild(draggedElement);
+                document.getElementById("demo").innerHTML = "Dragged!";
+            }
+        }
+        function myButton() {
+            const dragImage = document.getElementById("dragImage");
+            defaultBox.appendChild(dragImage);
+            document.getElementById("demo").innerHTML = "Reset!";
+        }
+    </script>
+</body>
+</html>
